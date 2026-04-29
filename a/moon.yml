@@ -10,7 +10,7 @@ tasks:
     deps:
       - 'b:generate'
     inputs:
-      - '../b/out.txt'
+      - '/b/out.txt'
 
   # Fixed variant: no deps, only file inputs.
   check-fixed:
@@ -18,4 +18,4 @@ tasks:
       echo "[a:check-fixed] running"
       cat ../b/out.txt
     inputs:
-      - '../b/out.txt'
+      - '/b/out.txt'

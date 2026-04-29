@@ -10,17 +10,17 @@ tasks:
     deps:
       - 'c:generate'
     inputs:
-      - '../c/out.txt'
+      - '/c/out.txt'
     outputs:
       - 'out.txt'
 
   # Fixed variant: no deps, only file inputs.
-  # Hash is determined purely by ../c/out.txt content; cache hits when it is unchanged.
+  # Hash is determined purely by c/out.txt content; cache hits when it is unchanged.
   generate-fixed:
     script: |
       echo "[b:generate-fixed] running"
       cp ../c/out.txt out.txt
     inputs:
-      - '../c/out.txt'
+      - '/c/out.txt'
     outputs:
       - 'out.txt'
