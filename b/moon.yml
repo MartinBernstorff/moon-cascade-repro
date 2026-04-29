@@ -1,0 +1,26 @@
+language: 'bash'
+
+tasks:
+  # Buggy variant: declares deps on c:generate.
+  # Re-runs whenever c:generate's hash changes, even if c/out.txt is identical.
+  generate:
+    script: |
+      echo "[b:generate] running"
+      cp ../c/out.txt out.txt
+    deps:
+      - 'c:generate'
+    inputs:
+      - '../c/out.txt'
+    outputs:
+      - 'out.txt'
+
+  # Fixed variant: no deps, only file inputs.
+  # Hash is determined purely by ../c/out.txt content; cache hits when it is unchanged.
+  generate-fixed:
+    script: |
+      echo "[b:generate-fixed] running"
+      cp ../c/out.txt out.txt
+    inputs:
+      - '../c/out.txt'
+    outputs:
+      - 'out.txt'

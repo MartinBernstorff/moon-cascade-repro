@@ -1,0 +1,8 @@
+projects:
+  a: 'a'
+  b: 'b'
+  c: 'c'
+
+vcs:
+  defaultBranch: 'main'
+  provider: 'github'

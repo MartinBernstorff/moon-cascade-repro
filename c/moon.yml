@@ -1,0 +1,11 @@
+language: 'bash'
+
+tasks:
+  generate:
+    script: |
+      echo "[c:generate] running (sources changed)"
+      printf 'STABLE_OUTPUT\n' > out.txt
+    inputs:
+      - 'src/**/*'
+    outputs:
+      - 'out.txt'

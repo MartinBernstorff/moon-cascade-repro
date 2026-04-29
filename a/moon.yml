@@ -1,0 +1,21 @@
+language: 'bash'
+
+tasks:
+  # Buggy variant: depends on b:generate (which depends on c:generate).
+  # Re-runs whenever c:generate's hash changes, regardless of actual outputs.
+  check:
+    script: |
+      echo "[a:check] running"
+      cat ../b/out.txt
+    deps:
+      - 'b:generate'
+    inputs:
+      - '../b/out.txt'
+
+  # Fixed variant: no deps, only file inputs.
+  check-fixed:
+    script: |
+      echo "[a:check-fixed] running"
+      cat ../b/out.txt
+    inputs:
+      - '../b/out.txt'
